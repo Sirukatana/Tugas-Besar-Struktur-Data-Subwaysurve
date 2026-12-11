@@ -45,21 +45,59 @@ Setiap mekanik dipetakan ke struktur data yang paling sesuai, lengkap dengan ala
 
 ```mermaid
 flowchart LR
-    PL["ProfilList<br/>(Singly Linked List)"] --> U1["user1"]
-    U1 --> U2["user2"]
+    subgraph SLL["ProfilList (Singly Linked List)"]
+        direction TB
+        H((head)) --> U1["ProfilNode: user1"]
+        U1 -->|next| U2["ProfilNode: user2"]
+    end
 
-    U1 --> LC["listChar<br/>(Doubly Linked List)"]
-    U1 --> LB["listBoard<br/>(Doubly Linked List)"]
-    U1 --> MQ["missionQ<br/>(Priority Queue)"]
-    U1 --> WS["wordHunt<br/>(Stack)"]
+    U2 -.->|ProfilInfo| U2Info["Data & Struktur Internal user2<br/>(Identik dengan user1:<br/>listChar, listBoard, missionQ, wordHunt)"]
 
-    LC --> J["Jake"]
-    J <--> T["Tricky"]
+    U1 -->|ProfilInfo| Info1
 
-    J -- rootSkin --> S0["Default Jake"]
-    S0 --> S1["Dark Outfit"]
-    S1 --> S2a["Star Outfit"]
-    S1 --> S2b["Cyber Outfit"]
+    subgraph Info1["Isi ProfilInfo milik user1"]
+        direction TB
+
+        subgraph MLLChar["listChar (MLL: DLL + N-ary Tree)"]
+            direction LR
+            C1["ItemNode: Jake"] <-->|next / prev| C2["ItemNode: Tricky"]
+
+            C1 -->|rootSkin| SJ0["Depth 0: Default Jake"]
+            SJ0 --> SJ1["Depth 1: Dark Outfit"]
+            SJ1 --> SJ2A["Depth 2 (Leaf): Star Outfit"]
+            SJ1 --> SJ2B["Depth 2 (Leaf): Cyber Outfit"]
+
+            C2 -->|rootSkin| ST0["Depth 0: Default Tricky"]
+            ST0 --> ST1["Depth 1: Heart Outfit"]
+            ST1 --> ST2A["Depth 2 (Leaf): Camo Outfit"]
+            ST1 --> ST2B["Depth 2 (Leaf): HipHop Outfit"]
+        end
+
+        subgraph MLLBoard["listBoard (MLL: DLL + N-ary Tree)"]
+            direction LR
+            B1["ItemNode: Hoverboard"] <-->|next / prev| B2["ItemNode: Freestyler"]
+
+            B1 -->|rootSkin| SB0["Depth 0: Default Board"]
+            SB0 --> SB1["Depth 1: Super Jump Skin"]
+            SB1 --> SB2A["Depth 2 (Leaf): Smooth Drift Skin"]
+            SB1 --> SB2B["Depth 2 (Leaf): Speed Up Skin"]
+
+            B2 -->|rootSkin| SF0["Depth 0: Default Freestyler"]
+            SF0 --> SF1["Depth 1: Double Jump Skin"]
+            SF1 --> SF2A["Depth 2 (Leaf): High Jump Skin"]
+            SF1 --> SF2B["Depth 2 (Leaf): Super Speed Skin"]
+        end
+
+        subgraph PQ["missionQ (Priority Queue - Kondisi Selesai)"]
+            direction LR
+            M1["10000 Skor"] -->|next| M2["385 Koin"] -->|next| M3["13 Kunci"]
+        end
+
+        subgraph STK["wordHunt (Stack Array - Push Only)"]
+            direction LR
+            W1["Target: S - U - R - F<br/>(top bertambah via pushHuruf)"]
+        end
+    end
 ```
 
 ## 📂 Struktur Berkas
